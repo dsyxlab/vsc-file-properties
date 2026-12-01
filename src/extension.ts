@@ -7,6 +7,11 @@ import { FileSizeUnit, lstat, getFileType, formatPermissions, formatSize, format
 import { StatusBarItem } from "./statusBarItem";
 import { HTMLTableBuilder } from "./html";
 
+const CURRENT_EXTENSION_ID = "dsyx.file-properties";
+const REPLACEMENT_EXTENSION_ID = "dsyx.file-statbar";
+const REPLACEMENT_REPO_URL = "https://github.com/dsyx/vscode-file-statbar";
+const DEPRECATION_NOTICE_DISMISSED_KEY = "file-properties.deprecationNoticeDismissed";
+
 class ActiveEditorUndefinedError extends Error {
     constructor() {
         super("Active editor is undefined");
@@ -130,6 +135,42 @@ function createOnDidSaveTextDocumentListener(cb: () => any) {
     };
 }
 
+async function showDeprecationNotice(context: vscode.ExtensionContext): Promise<void> {
+    if (context.globalState.get<boolean>(DEPRECATION_NOTICE_DISMISSED_KEY)) {
+        return;
+    }
+
+    const isReplacementInstalled = Boolean(vscode.extensions.getExtension(REPLACEMENT_EXTENSION_ID));
+
+    if (isReplacementInstalled) {
+        const selection = await vscode.window.showWarningMessage(
+            "File Properties is deprecated. Since File StatBar is already installed, you can safely uninstall File Properties.",
+            "Manage File Properties",
+            "Don't Show Again"
+        );
+        if (selection === "Manage File Properties") {
+            await vscode.commands.executeCommand("extension.open", CURRENT_EXTENSION_ID);
+        } else if (selection === "Don't Show Again") {
+            await context.globalState.update(DEPRECATION_NOTICE_DISMISSED_KEY, true);
+        }
+        return;
+    }
+
+    const selection = await vscode.window.showWarningMessage(
+        "File Properties is deprecated and no longer maintained. Please migrate to File StatBar.",
+        "View File StatBar",
+        "GitHub",
+        "Don't Show Again"
+    );
+    if (selection === "View File StatBar") {
+        await vscode.commands.executeCommand("extension.open", REPLACEMENT_EXTENSION_ID);
+    } else if (selection === "GitHub") {
+        await vscode.env.openExternal(vscode.Uri.parse(REPLACEMENT_REPO_URL));
+    } else if (selection === "Don't Show Again") {
+        await context.globalState.update(DEPRECATION_NOTICE_DISMISSED_KEY, true);
+    }
+}
+
 // This method is called when your extension is activated
 export function activate(context: vscode.ExtensionContext) {
     const configurator = Configurator.getInstance();
@@ -153,6 +194,13 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(...disposables);
 
     updateAndShowStatusBarFn();
+    void showDeprecationNotice(context).catch((error) => {
+        if (error instanceof Error) {
+            console.error(`[File Properties] ${error.message}`);
+        } else {
+            console.error(`[File Properties] An unknown error occurred`);
+        }
+    });
 }
 
 // This method is called when your extension is deactivated

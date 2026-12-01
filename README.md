@@ -1,4 +1,10 @@
-# vsc-file-properties
+# vsc-file-properties (Deprecated)
+
+> **⚠️ Deprecated & Archived**
+>
+> This extension is no longer maintained and has been superseded by [**File StatBar**](https://marketplace.visualstudio.com/items?itemName=dsyx.file-statbar) ([GitHub](https://github.com/dsyx/vscode-file-statbar)).
+>
+> Please uninstall **File Properties** (`dsyx.file-properties`) and migrate to [**File StatBar**](https://marketplace.visualstudio.com/items?itemName=dsyx.file-statbar) (`dsyx.file-statbar`).
 
 A VSCode extension for viewing file properties conveniently.
 
@@ -30,8 +36,8 @@ A VSCode extension for viewing file properties conveniently.
 
 ## Known Issues
 
-Run into a bug? Report it [here](https://github.com/dsyx/vsc-file-properties/issues).
+This repository is archived and no longer accepts issues or pull requests. Please migrate to [**File StatBar**](https://marketplace.visualstudio.com/items?itemName=dsyx.file-statbar) and report any issues [here](https://github.com/dsyx/vscode-file-statbar/issues).
 
 ## Release Notes
 
-Detailed release notes are available [here](https://github.com/dsyx/vsc-file-properties/releases).
+Detailed release notes are available [here](https://github.com/dsyxlab/vsc-file-properties/releases).

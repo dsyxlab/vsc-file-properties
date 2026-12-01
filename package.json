@@ -1,14 +1,14 @@
 {
   "name": "file-properties",
-  "displayName": "File Properties",
-  "description": "A VSCode extension for viewing file properties conveniently.",
+  "displayName": "[Deprecated] File Properties",
+  "description": "[DEPRECATED] Replaced by File StatBar (dsyx.file-statbar). A VSCode extension for viewing file properties conveniently.",
   "icon": "resources/icons/logo.png",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publisher": "dsyx",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dsyx/vsc-file-properties.git"
+    "url": "https://github.com/dsyxlab/vsc-file-properties.git"
   },
   "engines": {
     "vscode": "^1.64.0"
